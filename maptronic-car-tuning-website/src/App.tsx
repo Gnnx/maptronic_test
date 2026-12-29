@@ -23,9 +23,9 @@ const stages: Record<"engine" | "gearbox", Stage[]> = {
     { name: "Stage 3", tag: "Makina të modifikuara", gain: "+70%+", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
   ],
   gearbox: [
-    { name: "Stage 1", tag: "Makina origjinale", gain: "Ndryshime më të shpejta", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
-    { name: "Stage 2", tag: "Më e popullarizuara", gain: "+Limiti i çiftit rrotullues", sub: "I rritur për t'u përshtatur me tuning-un e motorrit tuaj", features: ["Limite më të larta të çiftit rrotullues për motorra të tunuar", "Harta më të forta të presionit të friksionit", "Përshtatur me hartën e motorrit tuaj në Stage 1 ose 2"], hot: true },
-    { name: "Stage 3", tag: "Makina të modifikuara", gain: "Performancë maksimale", sub: "Për ndërtime me fuqi të lartë", features: ["Strategji agresive e personalizuar e ndërrimit të marsheve", "Kontrolli i nisjes dhe përgatitja për nisje të shpejtë", "Ndërtuar rreth nivelit tuaj të fuqisë"] },
+    { name: "Stage 1", tag: "Makina origjinale", gain: "Faster shifts", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
+    { name: "Stage 2", tag: "Më e popullarizuara", gain: "+Torque limit", sub: "I rritur për t'u përshtatur me tuning-un e motorrit tuaj", features: ["Limite më të larta të çiftit rrotullues për motorra të tunuar", "Harta më të forta të presionit të friksionit", "Përshtatur me hartën e motorrit tuaj në Stage 1 ose 2"], hot: true },
+    { name: "Stage 3", tag: "Makina të modifikuara", gain: "Maximum performance", sub: "Për ndërtime me fuqi të lartë", features: ["Strategji agresive e personalizuar e ndërrimit të marsheve", "Kontrolli i nisjes dhe përgatitja për nisje të shpejtë", "Ndërtuar rreth nivelit tuaj të fuqisë"] },
   ],
 };
 
