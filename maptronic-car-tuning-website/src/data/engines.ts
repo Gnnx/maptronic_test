@@ -1743,10 +1743,154 @@ const MODEL_ENGINES: Record<string, string[]> = {
   ...group("Volvo", VOLVO_XC60, ["XC60"]),
 };
 
-export function getEngines(brand: string, model: string): string[] {
+// --- Year filtering -------------------------------------------------------
+// Engines also depend on the year of the car: a 2017 Golf never had the
+// 1.9 TDI (that engine ended in 2009), and a 2006 Golf never had the
+// 1.0 TSI (from 2014). The rules below give each engine family an
+// approximate production window [fromYear, toYear]; engines with no rule
+// are always offered. If no year is selected yet, nothing is filtered.
+
+export function parseEngineYear(year?: string | number | null): number | null {
+  if (year == null || year === "") return null;
+  if (typeof year === "number") return Number.isFinite(year) ? year : null;
+  if (year === "Para vitit 1995") return 1994;
+  const parsed = parseInt(year, 10);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+interface EngineYearRule {
+  match: RegExp;
+  from?: number;
+  to?: number;
+}
+
+// Model-specific corrections on top of the general rules (brand/model are
+// the exact values from cars.ts).
+const ENGINE_YEAR_OVERRIDES: (EngineYearRule & { brand: string; model?: string })[] = [
+  { brand: "Volkswagen", model: "Golf", match: /^1\.6 MPI/, to: 2012 }, // Golf MPI ended with the Mk6
+  { brand: "Audi", model: "Q7", match: /^4\.2 TDI/, from: 2005, to: 2015 }, // Q7 II (2015+) has no 4.2 TDI V8
+  { brand: "Audi", model: "Q7", match: /^6\.0 V12 TDI/, from: 2008, to: 2011 }, // Q7 V12 TDI existed only 2008-2011
+];
+
+const ENGINE_YEAR_RULES: EngineYearRule[] = [
+  // Pure electric cars need a modern year.
+  { match: /^Elektrike/, from: 2010 },
+  // Plug-in hybrids.
+  { match: /plug-in|ehybrid|e-hibrid|phev/i, from: 2012 },
+  // Combined-name engines (e.g. "1.2 TSI / HTP") keep the older engine too.
+  { match: /HTP/ },
+  // Volkswagen Group diesels.
+  { match: /^1\.9 (TDI|SDi)/, to: 2009 },
+  { match: /^1\.7 SDI/, to: 2009 },
+  { match: /^1\.4 TDI/, from: 2003, to: 2009 },
+  { match: /^1\.6 TDI/, from: 2009 },
+  { match: /^2\.0 (BiTDI|TDI)/, from: 2003 },
+  { match: /^3\.0 TDI/, from: 2003 },
+  { match: /^4\.0 (TDI V8|V8 TDI)/, from: 2005 },
+  { match: /^4\.2 TDI/, from: 2005, to: 2018 },
+  { match: /^5\.0 TDI/, to: 2010 },
+  { match: /^2\.5 TDI/, to: 2009 },
+  { match: /^2\.7 TDI/, from: 2004, to: 2011 },
+  // Volkswagen Group petrol turbos.
+  { match: /^1\.0 TSI/, from: 2014 },
+  { match: /^1\.2 TSI/, from: 2009 },
+  { match: /^1\.4 TSI/, from: 2005 },
+  { match: /^1\.5 TSI/, from: 2017 },
+  { match: /^1\.8 TSI/, from: 2007 },
+  { match: /^1\.6 FSI/, to: 2008 },
+  { match: /^1\.0 TFSI/, from: 2015 },
+  { match: /^1\.2 TFSI/, from: 2012 },
+  { match: /^1\.4 TFSI/, from: 2006 },
+  { match: /^1\.5 TFSI/, from: 2016 },
+  { match: /^1\.8 TFSI/, from: 2007 },
+  { match: /^2\.0 TFSI/, from: 2004 },
+  { match: /^2\.5 TFSI/, from: 2009 },
+  { match: /^2\.9 TFSI/, from: 2016 },
+  { match: /^3\.0 TFSI/, from: 2008 },
+  { match: /^4\.0 TFSI/, from: 2011 },
+  { match: /^5\.0 TFSI/, from: 2005 },
+  // Ford.
+  { match: /^1\.0 EcoBoost/, from: 2012 },
+  { match: /^1\.5 EcoBoost/, from: 2012 },
+  { match: /^1\.6 EcoBoost/, from: 2010 },
+  { match: /^2\.0 EcoBoost/, from: 2010 },
+  { match: /^2\.3 EcoBoost/, from: 2015 },
+  { match: /EcoBlue/, from: 2016 },
+  { match: /^1\.3 TDCi/, from: 2003 },
+  { match: /^1\.5 TDCi/, from: 2012 },
+  { match: /^1\.6 TDCi/, from: 2004 },
+  { match: /^1\.8 TDCi/, from: 2001 },
+  { match: /^2\.0 TDCi/, from: 2000 },
+  { match: /^2\.2 TDCi/, from: 2006 },
+  // PSA (Peugeot/Citroën/DS) diesels and French petrol turbos.
+  { match: /^1\.4 HDi/, from: 2002 },
+  { match: /^1\.6 HDi/, from: 2004 },
+  { match: /^2\.0 HDi/, from: 1999 },
+  { match: /^2\.2 HDi/, from: 2000 },
+  { match: /^1\.5 BlueHDi/, from: 2017 },
+  { match: /^1\.6 BlueHDi/, from: 2014 },
+  { match: /^2\.0 BlueHDi/, from: 2013 },
+  { match: /^2\.7 V6 HDi/, from: 2005 },
+  { match: /^3\.0 V6 HDi/, from: 2009 },
+  { match: /^1\.2 PureTech/, from: 2012 },
+  { match: /^0\.9 TCe/, from: 2012 },
+  { match: /^1\.0 TCe/, from: 2019 },
+  { match: /^1\.2 TCe/, from: 2012 },
+  { match: /^1\.3 TCe/, from: 2018 },
+  { match: /^1\.8 TCe/, from: 2017 },
+  // Renault/Nissan dCi diesels.
+  { match: /^1\.5 dCi/, from: 2001 },
+  { match: /^1\.6 dCi/, from: 2011 },
+  { match: /^1\.9 dCi/, from: 2001, to: 2009 },
+  { match: /^2\.0 dCi/, from: 2005 },
+  { match: /^2\.2 dCi/, from: 2001 },
+  { match: /^2\.3 dCi/, from: 2010 },
+  { match: /^2\.5 (Dizel \(dCi\)|dCi)/, from: 2005 },
+  { match: /^1\.7 dCi/, from: 2018 },
+  { match: /^3\.0 dCi/, from: 2009 },
+  // Opel/Vauxhall CDTi diesels.
+  { match: /^1\.3 CDTi/, from: 2003 },
+  { match: /^1\.5 CDTi/, from: 2018 },
+  { match: /^1\.6 CDTi/, from: 2013 },
+  { match: /^1\.7 CDTi/, from: 2003, to: 2013 },
+  { match: /^1\.9 CDTi/, from: 2004, to: 2011 },
+  { match: /^2\.0 CDTi/, from: 2008 },
+  { match: /^2\.3 CDTi/, from: 2010 },
+  // Hyundai/Kia T-GDi petrol turbos.
+  { match: /^1\.0 T-GDi/, from: 2015 },
+  { match: /^1\.4 T-GDi/, from: 2015 },
+  { match: /^1\.5 T-GDi/, from: 2019 },
+  { match: /^1\.6 T-GDi/, from: 2011 },
+  { match: /^2\.0 T-GDi/, from: 2009 },
+  { match: /^2\.5 T-GDi/, from: 2019 },
+  { match: /^3\.3 T-GDi/, from: 2017 },
+  // Mild hybrids appeared in the mid-2010s.
+  { match: /Hibrid i butë|eTSI|M256|mild/i, from: 2016 },
+  // Full hybrids exist since the late 1990s (first Prius, 1997).
+  { match: /Hibrid/i, from: 1997 },
+];
+
+function engineOfferedInYear(engine: string, brand: string, model: string, year: number): boolean {
+  const within = (rule: EngineYearRule) =>
+    (rule.from == null || year >= rule.from) && (rule.to == null || year <= rule.to);
+  for (const override of ENGINE_YEAR_OVERRIDES) {
+    if (override.brand === brand && (override.model == null || override.model === model) && override.match.test(engine)) {
+      return within(override);
+    }
+  }
+  for (const rule of ENGINE_YEAR_RULES) {
+    if (rule.match.test(engine)) return within(rule);
+  }
+  return true;
+}
+
+export function getEngines(brand: string, model: string, year?: string | number | null): string[] {
   // Model-specific list if the exact car is known; brand-wide list only for
   // "Other / Unlisted Model" (model === ""); generic list for custom brands.
+  // When a year is given, engines that did not exist in that year are removed.
   const specific = MODEL_ENGINES[`${brand}|${model}`];
   const list = specific ?? BRAND_ENGINES[brand] ?? GENERIC;
-  return [...list, OTHER_ENGINE];
+  const y = parseEngineYear(year);
+  const filtered = y == null ? list : list.filter((e) => engineOfferedInYear(e, brand, model, y));
+  return [...filtered, OTHER_ENGINE];
 }

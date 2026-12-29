@@ -54,7 +54,7 @@ export default function App() {
   const modelsForBrand = brand && !isCustomBrand ? CAR_BRANDS[brand] ?? [] : [];
 
   const engineReady = !!brand && (isCustomBrand || !!model);
-  const engineOptions = engineReady ? getEngines(brand, isCustomModel || isCustomBrand ? "" : model) : [];
+  const engineOptions = engineReady ? getEngines(brand, isCustomModel || isCustomBrand ? "" : model, year) : [];
 
   const handleBrandChange = (nextBrand: string) => {
     setBrand(nextBrand);
@@ -65,6 +65,15 @@ export default function App() {
   const handleModelChange = (nextModel: string) => {
     setModel(nextModel);
     setEngine("");
+  };
+
+  const handleYearChange = (nextYear: string) => {
+    setYear(nextYear);
+    // Engines depend on the year too: if the engine already picked did not
+    // exist in the newly selected year, clear it so the user re-picks.
+    if (engine && engineReady && !getEngines(brand, isCustomModel || isCustomBrand ? "" : model, nextYear).includes(engine)) {
+      setEngine("");
+    }
   };
 
   const handleSelectStageCard = (type: "engine" | "gearbox", stageName: string) => {
@@ -315,7 +324,7 @@ export default function App() {
                   required
                   aria-label="Viti i makinës"
                   value={year}
-                  onChange={(e) => setYear(e.target.value)}
+                  onChange={(e) => handleYearChange(e.target.value)}
                   className={selectClass}
                 >
                   <option value="" disabled>Zgjidhni vitin</option>

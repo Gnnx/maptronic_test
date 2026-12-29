@@ -1,7 +1,7 @@
 import { build } from "esbuild";
 await build({ entryPoints: ["src/data/engines.ts"], bundle: true, format: "esm", outfile: "/tmp/engines.mjs", logLevel: "silent" });
 await build({ entryPoints: ["src/data/cars.ts"], bundle: true, format: "esm", outfile: "/tmp/cars.mjs", logLevel: "silent" });
-const { getEngines, OTHER_ENGINE } = await import("/tmp/engines.mjs");
+const { getEngines, OTHER_ENGINE, parseEngineYear } = await import("/tmp/engines.mjs");
 const { CAR_BRANDS } = await import("/tmp/cars.mjs");
 
 let fails = 0;
