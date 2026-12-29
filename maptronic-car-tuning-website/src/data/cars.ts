@@ -113,18 +113,18 @@ export const CAR_BRANDS: Record<string, string[]> = {
   Volvo: ["C30", "C70", "S40", "S60", "S80", "S90", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90"],
 };
 
-export const BRAND_LIST = [...Object.keys(CAR_BRANDS), "Other (Unlisted Brand)"];
+export const BRAND_LIST = [...Object.keys(CAR_BRANDS), "Tjetër (Markë jashtë listës)"];
 
 export const CAR_YEARS = [
   ...Array.from({ length: 2026 - 1994 }, (_, i) => String(2026 - i)),
-  "Before 1995",
+  "Para vitit 1995",
 ];
 
 export const FUEL_TYPES = [
-  "Turbo Petrol",
-  "Turbo Diesel",
-  "Naturally Aspirated Petrol",
-  "Diesel",
-  "Petrol Hybrid / Plug-in Hybrid",
-  "Not sure",
+  "Benzinë Turbo",
+  "Dizel Turbo",
+  "Benzinë pa turbo",
+  "Dizel",
+  "Hibrid Benzinë / Plug-in Hibrid",
+  "Nuk jam i sigurt",
 ];

@@ -5,34 +5,34 @@ import { getEngines } from "./data/engines";
 const HERO = "https://images.pexels.com/photos/4157182/pexels-photo-4157182.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1800";
 
 const services = [
-  { icon: "⚡", title: "ECU Remapping", text: "Custom software calibration that unlocks hidden power and torque while keeping the engine safe and reliable." },
-  { icon: "🔧", title: "TCU / Gearbox Software", text: "Faster shifts, higher torque limits and sharper response for DSG, ZF and other modern gearboxes." },
-  { icon: "⛽", title: "Eco Tuning", text: "Smoother power delivery and better economy for daily drivers and fleets." },
-  { icon: "🛠️", title: "Pops, Bangs & Extras", text: "Launch control, burble maps, speed limiter removal and other software features." },
-  { icon: "💻", title: "Software Fixes & Options", text: "DPF/EGR software solutions, start-stop disable and other feature adjustments." },
-  { icon: "📈", title: "Performance Reports", text: "Before and after power figures, so you can see what the tune delivers." },
+  { icon: "⚡", title: "Riprogramimi i ECU-së", text: "Kalibrim softuerik i personalizuar që çliron fuqi dhe çift rrotullues të fshehur, duke e mbajtur motorrin të sigurt dhe të besueshëm." },
+  { icon: "🔧", title: "Softueri i TCU-së / Transmisionit", text: "Ndryshime më të shpejta të marsheve, limite më të larta të çiftit rrotullues dhe reagim më të mprehtë për DSG, ZF dhe transmisionë të tjera moderne." },
+  { icon: "⛽", title: "Tuning Ekonomik", text: "Furnizim më i butë me fuqi dhe ekonomi më e mirë për përdorim të përditshëm dhe për flotat." },
+  { icon: "🛠️", title: "Pops, Bangs dhe Ekstra", text: "Kontrolli i nisjes, hartat burble, heqja e kufizuesit të shpejtësisë dhe veçori të tjera softuerike." },
+  { icon: "💻", title: "Rregullime dhe Opsione Softuerike", text: "Zgjidhje softuerike për DPF/EGR, çaktivizimi i start-stop dhe rregullime të tjera të veçorive." },
+  { icon: "📈", title: "Raporte Performancesh", text: "Shifrat e fuqisë para dhe pas, që të shihni se çfarë ofron tuning-u." },
 ];
 
 type Stage = { name: string; tag: string; gain: string; sub: string; features: string[]; hot?: boolean };
 
 const stages: Record<"engine" | "gearbox", Stage[]> = {
   engine: [
-    { name: "Stage 1", tag: "Stock cars", gain: "+25–35%", sub: "Up to +60 HP", features: ["Custom ECU calibration", "Sharper throttle response", "For completely stock cars"] },
-    { name: "Stage 2", tag: "Most popular", gain: "+40–55%", sub: "Up to +110 HP", features: ["Calibrated for cars with bolt-on mods already fitted", "Revised boost, fuel and ignition maps", "Mod list reviewed before we start"], hot: true },
-    { name: "Stage 3", tag: "Modified cars", gain: "+70%+", sub: "Up to +200 HP", features: ["Fully custom map for heavily modified cars", "Bespoke fuel, boost and timing strategy", "Revisions until you're happy"] },
+    { name: "Faza 1", tag: "Makina origjinale", gain: "+25–35%", sub: "Deri në +60 HP", features: ["Kalibrim i personalizuar i ECU-së", "Reagim më i mprehtë ndaj gazit", "Për makina plotësisht origjinale"] },
+    { name: "Faza 2", tag: "Më e popullarizuara", gain: "+40–55%", sub: "Deri në +110 HP", features: ["Kalibruar për makina me modifikime (bolt-on) tashmë të instaluara", "Harta të rishikuara të presionit turbo, karburantit dhe ndezjes", "Lista e modifikimeve kontrollohet para se të fillojmë"], hot: true },
+    { name: "Faza 3", tag: "Makina të modifikuara", gain: "+70%+", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
   ],
   gearbox: [
-    { name: "Stage 1", tag: "Stock cars", gain: "Faster shifts", sub: "Up to 30% quicker", features: ["Quicker, smoother gear changes", "Optimised shift points", "For completely stock cars"] },
-    { name: "Stage 2", tag: "Most popular", gain: "+Torque limit", sub: "Raised to match your engine tune", features: ["Higher torque limits for tuned engines", "Firmer clutch pressure maps", "Matched to your Stage 1 or 2 engine map"], hot: true },
-    { name: "Stage 3", tag: "Modified cars", gain: "Max attack", sub: "For high-power builds", features: ["Aggressive custom shift strategy", "Launch control & fast-launch setup", "Built around your power level"] },
+    { name: "Faza 1", tag: "Makina origjinale", gain: "Ndryshime më të shpejta", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
+    { name: "Faza 2", tag: "Më e popullarizuara", gain: "+Limiti i çiftit rrotullues", sub: "I rritur për t'u përshtatur me tuning-un e motorrit tuaj", features: ["Limite më të larta të çiftit rrotullues për motorra të tunuar", "Harta më të forta të presionit të friksionit", "Përshtatur me hartën e motorrit tuaj në Fazën 1 ose 2"], hot: true },
+    { name: "Faza 3", tag: "Makina të modifikuara", gain: "Performancë maksimale", sub: "Për ndërtime me fuqi të lartë", features: ["Strategji agresive e personalizuar e ndërrimit të marsheve", "Kontrolli i nisjes dhe përgatitja për nisje të shpejtë", "Ndërtuar rreth nivelit tuaj të fuqisë"] },
   ],
 };
 
 const steps = [
-  ["01", "Book in", "Tell us your car and your goals."],
-  ["02", "Read", "We read your original software and check the car."],
-  ["03", "Tune", "Your custom map is written and tested."],
-  ["04", "Drive", "The new software is loaded and you drive away."],
+  ["01", "Rezervimi", "Na tregoni makinën dhe synimet tuaja."],
+  ["02", "Leximi", "Lexojmë softuerin tuaj origjinal dhe kontrollojmë makinën."],
+  ["03", "Tuning-u", "Harta juaj e personalizuar shkruhet dhe testohet."],
+  ["04", "Ngasja", "Softueri i ri ngarkohet dhe ju largoheni duke ngasur."],
 ];
 
 const selectClass =
@@ -41,17 +41,16 @@ const selectClass =
 export default function App() {
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState<"engine" | "gearbox">("engine");
 
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [customCar, setCustomCar] = useState("");
   const [year, setYear] = useState("");
   const [engine, setEngine] = useState("");
-  const [stageOption, setStageOption] = useState("Engine – Stage 1");
+  const [stageOption, setStageOption] = useState("Motorri – Stage 1");
 
-  const isCustomBrand = brand === "Other (Unlisted Brand)";
-  const isCustomModel = model === "Other / Unlisted Model";
+  const isCustomBrand = brand === "Tjetër (Markë jashtë listës)";
+  const isCustomModel = model === "Model tjetër / jashtë listës";
   const modelsForBrand = brand && !isCustomBrand ? CAR_BRANDS[brand] ?? [] : [];
 
   const engineReady = !!brand && (isCustomBrand || !!model);
@@ -69,7 +68,7 @@ export default function App() {
   };
 
   const handleSelectStageCard = (type: "engine" | "gearbox", stageName: string) => {
-    const prefix = type === "engine" ? "Engine" : "Gearbox";
+    const prefix = type === "engine" ? "Motorri" : "Transmisioni";
     setStageOption(`${prefix} – ${stageName}`);
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -92,19 +91,19 @@ export default function App() {
             Map<span className="text-orange-500">tronic</span>
           </a>
           <nav className="hidden gap-8 text-sm font-medium uppercase tracking-wider md:flex">
-            {["Services", "Stages", "Process", "Contact"].map((l) => (
-              <a key={l} href={`#${l.toLowerCase()}`} className="transition hover:text-orange-500">{l}</a>
+            {([["Shërbimet", "services"], ["Fazat", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
+              <a key={id} href={`#${id}`} className="transition hover:text-orange-500">{l}</a>
             ))}
           </nav>
           <a href="#contact" className="hidden rounded bg-orange-500 px-5 py-2 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-orange-400 md:block">
-            Book a Tune
+            Rezervoni tuning-un
           </a>
           <button onClick={() => setOpen(!open)} className="text-2xl md:hidden" aria-label="Menu">☰</button>
         </div>
         {open && (
           <div className="flex flex-col gap-4 border-t border-white/10 px-5 py-4 md:hidden">
-            {["Services", "Stages", "Process", "Contact"].map((l) => (
-              <a key={l} onClick={() => setOpen(false)} href={`#${l.toLowerCase()}`} className="uppercase tracking-wider">{l}</a>
+            {([["Shërbimet", "services"], ["Fazat", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
+              <a key={id} onClick={() => setOpen(false)} href={`#${id}`} className="uppercase tracking-wider">{l}</a>
             ))}
           </div>
         )}
@@ -112,23 +111,23 @@ export default function App() {
 
       {/* Hero */}
       <section id="top" className="relative flex min-h-screen items-center">
-        <img src={HERO} alt="Performance cars" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={HERO} alt="Makina performante" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-neutral-950/30" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-neutral-950 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-12">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-orange-500">Performance Tuning Specialists</p>
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-orange-500">Specialistë të Tuning-ut të Performancës</p>
           <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.95] text-white sm:text-7xl">
-            Unlock the power <span className="text-orange-500">your car was built for.</span>
+            Çlironi fuqinë <span className="text-orange-500">për të cilën u ndërtua makina juaj.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-neutral-300">
-            Maptronic delivers precision ECU and TCU software tuning. You get more power, a sharper drive and the same reliability, with no parts changed.
+            Maptronic ofron tuning softuerik preciz të ECU-së dhe TCU-së. Ju merrni më shumë fuqi, një drejtim më të mprehtë dhe të njëjtën besueshmëri, pa asnjë pjesë të ndryshuar.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#contact" className="rounded bg-orange-500 px-8 py-4 font-bold uppercase tracking-wider text-black transition hover:bg-orange-400">Get a Quote</a>
-            <a href="#stages" className="rounded border border-white/30 px-8 py-4 font-bold uppercase tracking-wider text-white transition hover:border-orange-500 hover:text-orange-500">View Stages</a>
+            <a href="#contact" className="rounded bg-orange-500 px-8 py-4 font-bold uppercase tracking-wider text-black transition hover:bg-orange-400">Merrni një ofertë</a>
+            <a href="#services" className="rounded border border-white/30 px-8 py-4 font-bold uppercase tracking-wider text-white transition hover:border-orange-500 hover:text-orange-500">Çfarë bëjmë</a>
           </div>
-          <div className="mt-16 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
-            {[["5,000+", "Cars tuned"], ["+35%", "Avg. power gain"], ["0", "Parts changed"]].map(([n, l]) => (
+          <div className="mt-16 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-8">
+            {[["5,000+", "Makina të tunuara"], ["+35%", "Rritje mesatare e fuqisë"]].map(([n, l]) => (
               <div key={l}>
                 <div className="text-3xl font-black text-white">{n}</div>
                 <div className="text-xs uppercase tracking-wider text-neutral-400">{l}</div>
@@ -138,80 +137,9 @@ export default function App() {
         </div>
       </section>
 
-      {/* Quick Car Selector Bar */}
-      <section aria-label="Vehicle selector" className="relative z-10 mx-auto -mt-8 max-w-6xl px-5">
-        <div className="rounded-lg border border-white/10 bg-neutral-900/95 p-6 shadow-2xl backdrop-blur">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">Select your vehicle</span>
-            <span className="text-xs text-neutral-400">{BRAND_LIST.length - 1}+ car brands supported</span>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <select
-              aria-label="Car brand"
-              value={brand}
-              onChange={(e) => handleBrandChange(e.target.value)}
-              className={selectClass}
-            >
-              <option value="">Select Brand (A–Z)</option>
-              {BRAND_LIST.map((b) => (
-                <option key={b} value={b}>{b}</option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Car model"
-              value={model}
-              disabled={!brand || isCustomBrand}
-              onChange={(e) => handleModelChange(e.target.value)}
-              className={selectClass}
-            >
-              <option value="">{!brand ? "Select Brand First" : isCustomBrand ? "Custom Brand Selected" : "Select Model"}</option>
-              {modelsForBrand.map((m) => (
-                <option key={m} value={m}>{m}</option>
-              ))}
-              {brand && !isCustomBrand && (
-                <option value="Other / Unlisted Model">Other / Unlisted Model</option>
-              )}
-            </select>
-
-            <select
-              aria-label="Engine"
-              value={engine}
-              disabled={!engineReady}
-              onChange={(e) => setEngine(e.target.value)}
-              className={selectClass}
-            >
-              <option value="">{engineReady ? "Select Engine" : "Select Model First"}</option>
-              {engineOptions.map((en) => (
-                <option key={en} value={en}>{en}</option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Car year"
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              className={selectClass}
-            >
-              <option value="">Select Year</option>
-              {CAR_YEARS.map((y) => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-
-            <a
-              href="#contact"
-              className="flex items-center justify-center rounded bg-orange-500 px-6 py-3 text-center text-sm font-bold uppercase tracking-wider text-black transition hover:bg-orange-400"
-            >
-              Quote This Car →
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* Services */}
       <section id="services" className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">What we <span className="text-orange-500">do</span></h2>
+        <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Çfarë <span className="text-orange-500">bëjmë</span></h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <div key={s.title} className="group rounded-lg border border-white/10 bg-neutral-900 p-7 transition hover:-translate-y-1 hover:border-orange-500/60">
@@ -226,46 +154,48 @@ export default function App() {
       {/* Stages */}
       <section id="stages" className="bg-neutral-900 py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Tuning <span className="text-orange-500">stages</span></h2>
-          <p className="mt-3 text-neutral-400">Software-only tuning. Stage 2 and 3 are for cars that already have the supporting modifications fitted. We only change the software. Exact figures depend on your car.</p>
-          <div className="mt-8 inline-flex rounded border border-white/10 bg-neutral-950 p-1">
-            {([["engine", "Engine (ECU)"], ["gearbox", "Gearbox (TCU)"]] as const).map(([k, l]) => (
-              <button key={k} onClick={() => setTab(k)} className={`rounded px-6 py-3 text-sm font-bold uppercase tracking-wider transition ${tab === k ? "bg-orange-500 text-black" : "text-neutral-400 hover:text-white"}`}>{l}</button>
-            ))}
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {stages[tab].map((s) => (
-              <div key={s.name} className={`relative flex flex-col rounded-lg p-8 ${s.hot ? "border-2 border-orange-500 bg-neutral-950" : "border border-white/10 bg-neutral-950"}`}>
-                {s.hot && <span className="absolute -top-3 left-8 rounded bg-orange-500 px-3 py-1 text-xs font-bold uppercase text-black">Most popular</span>}
-                <div className="text-sm uppercase tracking-widest text-neutral-500">{s.tag}</div>
-                <h3 className="mt-1 text-3xl font-black uppercase text-white">{s.name}</h3>
-                <div className="mt-6 text-4xl font-black text-orange-500 sm:text-5xl">{s.gain}</div>
-                <div className="mt-1 text-neutral-400">{s.sub}</div>
-                <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex gap-3"><span className="text-orange-500">✓</span>{f}</li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  onClick={() => handleSelectStageCard(tab, s.name)}
-                  className={`mt-8 w-full rounded py-3 text-xs font-bold uppercase tracking-wider transition ${
-                    s.hot
-                      ? "bg-orange-500 text-black hover:bg-orange-400"
-                      : "border border-white/15 text-white hover:border-orange-500 hover:text-orange-500"
-                  }`}
-                >
-                  Select {tab === "engine" ? "Engine" : "Gearbox"} {s.name}
-                </button>
+          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Fazat e <span className="text-orange-500">tuning-ut</span></h2>
+          <p className="mt-3 text-neutral-400">Tuning vetëm softuerik. Faza 2 dhe 3 janë për makina që tashmë kanë modifikimet mbështetëse të instaluara. Ne ndryshojmë vetëm softuerin. Shifrat e sakta varen nga makina juaj.</p>
+          {(["engine", "gearbox"] as const).map((type) => (
+            <div key={type} className={type === "engine" ? "mt-10" : "mt-16"}>
+              <h3 className="text-xl font-black uppercase tracking-wider text-white">
+                {type === "engine" ? <>Softueri i motorrit <span className="text-orange-500">(ECU)</span></> : <>Softueri i transmisionit <span className="text-orange-500">(TCU)</span></>}
+              </h3>
+              <div className="mt-6 grid gap-6 md:grid-cols-3">
+                {stages[type].map((s, stageIndex) => (
+                  <div key={s.name} className={`relative flex flex-col rounded-lg p-8 ${s.hot ? "border-2 border-orange-500 bg-neutral-950" : "border border-white/10 bg-neutral-950"}`}>
+                    {s.hot && <span className="absolute -top-3 left-8 rounded bg-orange-500 px-3 py-1 text-xs font-bold uppercase text-black">Më e popullarizuara</span>}
+                    <div className="text-sm uppercase tracking-widest text-neutral-500">{s.tag}</div>
+                    <h3 className="mt-1 text-3xl font-black uppercase text-white">{s.name}</h3>
+                    <div className="mt-6 text-4xl font-black text-orange-500 sm:text-5xl">{s.gain}</div>
+                    <div className="mt-1 text-neutral-400">{s.sub}</div>
+                    <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
+                      {s.features.map((f) => (
+                        <li key={f} className="flex gap-3"><span className="text-orange-500">✓</span>{f}</li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectStageCard(type, `Stage ${stageIndex + 1}`)}
+                      className={`mt-8 w-full rounded py-3 text-xs font-bold uppercase tracking-wider transition ${
+                        s.hot
+                          ? "bg-orange-500 text-black hover:bg-orange-400"
+                          : "border border-white/15 text-white hover:border-orange-500 hover:text-orange-500"
+                      }`}
+                    >
+                      Zgjidh {type === "engine" ? "Motorrin" : "Transmisionin"} – {s.name}
+                    </button>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Process */}
       <section id="process" className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">How it <span className="text-orange-500">works</span></h2>
+        <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Si <span className="text-orange-500">funksionon</span></h2>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([n, t, d]) => (
             <div key={n}>
@@ -281,32 +211,34 @@ export default function App() {
       <section id="contact" className="bg-neutral-900 py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
           <div>
-            <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Book your <span className="text-orange-500">tune</span></h2>
-            <p className="mt-4 max-w-md text-neutral-400">Choose your brand, model and tuning stage, and we'll reply with a quote within 24 hours.</p>
+            <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Rezervoni <span className="text-orange-500">tuning-un</span></h2>
+            <p className="mt-4 max-w-md text-neutral-400">Zgjidhni markën, modelin dhe fazën e tuning-ut, dhe ne do t'ju përgjigjemi me një ofertë brenda 24 orëve.</p>
             <div className="mt-8 space-y-3 text-neutral-300">
-              <p>📍 Unit 7, Performance Park, Your City</p>
-              <p>📞 +00 000 000 0000</p>
+              <p>📍 Istog, Kosovë</p>
+              <p>📞 +383 45-945-146</p>
+              <p>📞 +383 45-930-171</p>
               <p>✉️ info@maptronic.com</p>
-              <p>🕒 Mon–Fri 8:30–18:00 · Sat 9:00–14:00</p>
+              <p>🕒 E hënë–e premte 09:00–16:00</p>
+              <p className="text-sm text-neutral-400">Punojmë edhe jashtë orarit normal të punës.</p>
             </div>
           </div>
           {sent ? (
             <div className="flex items-center justify-center rounded-lg border border-orange-500 bg-neutral-950 p-10 text-center">
               <div>
                 <div className="text-5xl">🏁</div>
-                <h3 className="mt-4 text-2xl font-black uppercase text-white">Message received</h3>
+                <h3 className="mt-4 text-2xl font-black uppercase text-white">Mesazhi u pranua</h3>
                 {carSummary && (
                   <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-orange-500">
                     {carSummary} · {stageOption}
                   </p>
                 )}
-                <p className="mt-2 text-neutral-400">We'll be in touch shortly with your software quote.</p>
+                <p className="mt-2 text-neutral-400">Do t'ju kontaktojmë së shpejti me ofertën për softuerin tuaj.</p>
                 <button
                   type="button"
                   onClick={() => setSent(false)}
                   className="mt-6 rounded border border-white/20 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-orange-500 hover:text-orange-500"
                 >
-                  Quote another car
+                  Kërkoni ofertë për një makinë tjetër
                 </button>
               </div>
             </div>
@@ -322,7 +254,7 @@ export default function App() {
                 <input
                   required
                   type="text"
-                  placeholder="Name"
+                  placeholder="Emri"
                   className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-orange-500"
                 />
                 <input
@@ -336,12 +268,12 @@ export default function App() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <select
                   required
-                  aria-label="Car brand"
+                  aria-label="Marka e makinës"
                   value={brand}
                   onChange={(e) => handleBrandChange(e.target.value)}
                   className={selectClass}
                 >
-                  <option value="" disabled>Select Car Brand</option>
+                  <option value="" disabled>Zgjidhni markën e makinës</option>
                   {BRAND_LIST.map((b) => (
                     <option key={b} value={b}>{b}</option>
                   ))}
@@ -349,20 +281,20 @@ export default function App() {
 
                 <select
                   required={!isCustomBrand}
-                  aria-label="Car model"
+                  aria-label="Modeli i makinës"
                   value={model}
                   disabled={!brand || isCustomBrand}
                   onChange={(e) => handleModelChange(e.target.value)}
                   className={selectClass}
                 >
                   <option value="" disabled>
-                    {!brand ? "Select Brand First" : isCustomBrand ? "Enter Car Below" : "Select Model"}
+                    {!brand ? "Zgjidhni fillimisht markën" : isCustomBrand ? "Shkruani makinën më poshtë" : "Zgjidhni modelin"}
                   </option>
                   {modelsForBrand.map((m) => (
                     <option key={m} value={m}>{m}</option>
                   ))}
                   {brand && !isCustomBrand && (
-                    <option value="Other / Unlisted Model">Other / Unlisted Model</option>
+                    <option value="Model tjetër / jashtë listës">Model tjetër / jashtë listës</option>
                   )}
                 </select>
               </div>
@@ -373,7 +305,7 @@ export default function App() {
                   type="text"
                   value={customCar}
                   onChange={(e) => setCustomCar(e.target.value)}
-                  placeholder={isCustomBrand ? "Enter your car brand and model" : `Enter your ${brand} model`}
+                  placeholder={isCustomBrand ? "Shkruani markën dhe modelin e makinës" : `Shkruani modelin e ${brand}`}
                   className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-orange-500"
                 />
               )}
@@ -381,12 +313,12 @@ export default function App() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <select
                   required
-                  aria-label="Car year"
+                  aria-label="Viti i makinës"
                   value={year}
                   onChange={(e) => setYear(e.target.value)}
                   className={selectClass}
                 >
-                  <option value="" disabled>Select Year</option>
+                  <option value="" disabled>Zgjidhni vitin</option>
                   {CAR_YEARS.map((y) => (
                     <option key={y} value={y}>{y}</option>
                   ))}
@@ -394,13 +326,13 @@ export default function App() {
 
                 <select
                   required
-                  aria-label="Engine"
+                  aria-label="Motori"
                   value={engine}
                   disabled={!engineReady}
                   onChange={(e) => setEngine(e.target.value)}
                   className={selectClass}
                 >
-                  <option value="" disabled>{engineReady ? "Select Engine (e.g. 2.0L / 3.0L)" : "Select Model First"}</option>
+                  <option value="" disabled>{engineReady ? "Zgjidhni motorrin (p.sh. 2.0L / 3.0L)" : "Zgjidhni fillimisht modelin"}</option>
                   {engineOptions.map((en) => (
                     <option key={en} value={en}>{en}</option>
                   ))}
@@ -413,20 +345,20 @@ export default function App() {
                 onChange={(e) => setStageOption(e.target.value)}
                 className={selectClass}
               >
-                <optgroup label="Engine (ECU) Software">
-                  <option value="Engine – Stage 1">Engine – Stage 1</option>
-                  <option value="Engine – Stage 2">Engine – Stage 2</option>
-                  <option value="Engine – Stage 3">Engine – Stage 3</option>
+                <optgroup label="Motorri (ECU) Software">
+                  <option value="Motorri – Stage 1">Motorri – Stage 1</option>
+                  <option value="Motorri – Stage 2">Motorri – Stage 2</option>
+                  <option value="Motorri – Stage 3">Motorri – Stage 3</option>
                 </optgroup>
-                <optgroup label="Gearbox (TCU) Software">
-                  <option value="Gearbox – Stage 1">Gearbox – Stage 1</option>
-                  <option value="Gearbox – Stage 2">Gearbox – Stage 2</option>
-                  <option value="Gearbox – Stage 3">Gearbox – Stage 3</option>
+                <optgroup label="Transmisioni (TCU) Software">
+                  <option value="Transmisioni – Stage 1">Transmisioni – Stage 1</option>
+                  <option value="Transmisioni – Stage 2">Transmisioni – Stage 2</option>
+                  <option value="Transmisioni – Stage 3">Transmisioni – Stage 3</option>
                 </optgroup>
                 <optgroup label="Combined ECU + TCU">
-                  <option value="Engine + Gearbox – Stage 1">Engine + Gearbox – Stage 1</option>
-                  <option value="Engine + Gearbox – Stage 2">Engine + Gearbox – Stage 2</option>
-                  <option value="Engine + Gearbox – Stage 3">Engine + Gearbox – Stage 3</option>
+                  <option value="Motorri + Transmisioni – Stage 1">Motorri + Transmisioni – Stage 1</option>
+                  <option value="Motorri + Transmisioni – Stage 2">Motorri + Transmisioni – Stage 2</option>
+                  <option value="Motorri + Transmisioni – Stage 3">Motorri + Transmisioni – Stage 3</option>
                 </optgroup>
                 <optgroup label="Other Software">
                   <option value="Eco Tuning">Eco Tuning</option>
@@ -438,11 +370,11 @@ export default function App() {
 
               <textarea
                 rows={3}
-                placeholder="Engine size / HP, existing mods (for Stage 2/3), or goals"
+                placeholder="Madhësia e motorrit / HP, modifikimet ekzistuese (për Fazën 2/3), ose synimet tuaja"
                 className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-orange-500"
               />
               <button className="w-full rounded bg-orange-500 py-4 font-bold uppercase tracking-wider text-black transition hover:bg-orange-400">
-                Request Quote
+                Kërkoni ofertë
               </button>
             </form>
           )}
@@ -450,7 +382,7 @@ export default function App() {
       </section>
 
       <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
-        © {new Date().getFullYear()} Maptronic. All rights reserved.
+        © {new Date().getFullYear()} Maptronic. Të gjitha të drejtat e rezervuara.
       </footer>
     </div>
   );
