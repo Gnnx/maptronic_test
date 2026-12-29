@@ -124,7 +124,7 @@ export default function App() {
         <img src={HERO} alt="Makina performante" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/80 to-neutral-950/30" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-neutral-950 to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-12">
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-40 pb-12">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-red-500">Specialistë të Tuning-ut të Performancës</p>
           <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.95] text-white sm:text-7xl">
             Çlironi fuqinë <span className="text-red-500">për të cilën u ndërtua makina juaj.</span>
@@ -137,7 +137,7 @@ export default function App() {
             <a href="#services" className="rounded border border-white/30 px-8 py-4 font-bold uppercase tracking-wider text-white transition hover:border-red-500 hover:text-red-500">Çfarë bëjmë</a>
           </div>
           <div className="mt-16 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-8">
-            {[["5,000+", "Makina të tunuara"], ["+35%", "Rritje mesatare e fuqisë"]].map(([n, l]) => (
+            {[["350+", "Makina të punuara"], ["+35%", "Rritje mesatare e fuqisë"]].map(([n, l]) => (
               <div key={l}>
                 <div className="text-3xl font-black text-white">{n}</div>
                 <div className="text-xs uppercase tracking-wider text-neutral-400">{l}</div>
