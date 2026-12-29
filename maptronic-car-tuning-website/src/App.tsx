@@ -18,14 +18,14 @@ type Stage = { name: string; tag: string; gain: string; sub: string; features: s
 
 const stages: Record<"engine" | "gearbox", Stage[]> = {
   engine: [
-    { name: "Faza 1", tag: "Makina origjinale", gain: "+25–35%", sub: "Deri në +60 HP", features: ["Kalibrim i personalizuar i ECU-së", "Reagim më i mprehtë ndaj gazit", "Për makina plotësisht origjinale"] },
-    { name: "Faza 2", tag: "Më e popullarizuara", gain: "+40–55%", sub: "Deri në +110 HP", features: ["Kalibruar për makina me modifikime (bolt-on) tashmë të instaluara", "Harta të rishikuara të presionit turbo, karburantit dhe ndezjes", "Lista e modifikimeve kontrollohet para se të fillojmë"], hot: true },
-    { name: "Faza 3", tag: "Makina të modifikuara", gain: "+70%+", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
+    { name: "Stage 1", tag: "Makina origjinale", gain: "+25–35%", sub: "Deri në +60 HP", features: ["Kalibrim i personalizuar i ECU-së", "Reagim më i mprehtë ndaj gazit", "Për makina plotësisht origjinale"] },
+    { name: "Stage 2", tag: "Më e popullarizuara", gain: "+40–55%", sub: "Deri në +110 HP", features: ["Kalibruar për makina me modifikime (bolt-on) tashmë të instaluara", "Harta të rishikuara të presionit turbo, karburantit dhe ndezjes", "Lista e modifikimeve kontrollohet para se të fillojmë"], hot: true },
+    { name: "Stage 3", tag: "Makina të modifikuara", gain: "+70%+", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
   ],
   gearbox: [
-    { name: "Faza 1", tag: "Makina origjinale", gain: "Ndryshime më të shpejta", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
-    { name: "Faza 2", tag: "Më e popullarizuara", gain: "+Limiti i çiftit rrotullues", sub: "I rritur për t'u përshtatur me tuning-un e motorrit tuaj", features: ["Limite më të larta të çiftit rrotullues për motorra të tunuar", "Harta më të forta të presionit të friksionit", "Përshtatur me hartën e motorrit tuaj në Fazën 1 ose 2"], hot: true },
-    { name: "Faza 3", tag: "Makina të modifikuara", gain: "Performancë maksimale", sub: "Për ndërtime me fuqi të lartë", features: ["Strategji agresive e personalizuar e ndërrimit të marsheve", "Kontrolli i nisjes dhe përgatitja për nisje të shpejtë", "Ndërtuar rreth nivelit tuaj të fuqisë"] },
+    { name: "Stage 1", tag: "Makina origjinale", gain: "Ndryshime më të shpejta", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
+    { name: "Stage 2", tag: "Më e popullarizuara", gain: "+Limiti i çiftit rrotullues", sub: "I rritur për t'u përshtatur me tuning-un e motorrit tuaj", features: ["Limite më të larta të çiftit rrotullues për motorra të tunuar", "Harta më të forta të presionit të friksionit", "Përshtatur me hartën e motorrit tuaj në Stage 1 ose 2"], hot: true },
+    { name: "Stage 3", tag: "Makina të modifikuara", gain: "Performancë maksimale", sub: "Për ndërtime me fuqi të lartë", features: ["Strategji agresive e personalizuar e ndërrimit të marsheve", "Kontrolli i nisjes dhe përgatitja për nisje të shpejtë", "Ndërtuar rreth nivelit tuaj të fuqisë"] },
   ],
 };
 
@@ -101,7 +101,7 @@ export default function App() {
             <img src={logoUrl} alt="Maptronic Performance" className="h-10 w-auto sm:h-11" />
           </a>
           <nav className="hidden gap-8 text-sm font-medium uppercase tracking-wider md:flex">
-            {([["Shërbimet", "services"], ["Fazat", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
+            {([["Shërbimet", "services"], ["Stages", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
               <a key={id} href={`#${id}`} className="transition hover:text-red-500">{l}</a>
             ))}
           </nav>
@@ -112,7 +112,7 @@ export default function App() {
         </div>
         {open && (
           <div className="flex flex-col gap-4 border-t border-white/10 px-5 py-4 md:hidden">
-            {([["Shërbimet", "services"], ["Fazat", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
+            {([["Shërbimet", "services"], ["Stages", "stages"], ["Procesi", "process"], ["Kontakti", "contact"]] as const).map(([l, id]) => (
               <a key={id} onClick={() => setOpen(false)} href={`#${id}`} className="uppercase tracking-wider">{l}</a>
             ))}
           </div>
@@ -164,8 +164,8 @@ export default function App() {
       {/* Stages */}
       <section id="stages" className="bg-neutral-900 py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Fazat e <span className="text-red-500">tuning-ut</span></h2>
-          <p className="mt-3 text-neutral-400">Tuning vetëm softuerik. Faza 2 dhe 3 janë për makina që tashmë kanë modifikimet mbështetëse të instaluara. Ne ndryshojmë vetëm softuerin. Shifrat e sakta varen nga makina juaj.</p>
+          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Stages e <span className="text-red-500">tuning-ut</span></h2>
+          <p className="mt-3 text-neutral-400">Tuning vetëm softuerik. Stage 2 dhe 3 janë për makina që tashmë kanë modifikimet mbështetëse të instaluara. Ne ndryshojmë vetëm softuerin. Shifrat e sakta varen nga makina juaj.</p>
           {(["engine", "gearbox"] as const).map((type) => (
             <div key={type} className={type === "engine" ? "mt-10" : "mt-16"}>
               <h3 className="text-xl font-black uppercase tracking-wider text-white">
@@ -222,7 +222,7 @@ export default function App() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
           <div>
             <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Rezervoni <span className="text-red-500">tuning-un</span></h2>
-            <p className="mt-4 max-w-md text-neutral-400">Zgjidhni markën, modelin dhe fazën e tuning-ut, dhe ne do t'ju përgjigjemi me një ofertë brenda 24 orëve.</p>
+            <p className="mt-4 max-w-md text-neutral-400">Zgjidhni markën, modelin dhe stage e tuning-ut, dhe ne do t'ju përgjigjemi me një ofertë brenda 24 orëve.</p>
             <div className="mt-8 space-y-3 text-neutral-300">
               <p>📍 Istog, Kosovë</p>
               <p>📞 +383 45-945-146</p>
@@ -380,7 +380,7 @@ export default function App() {
 
               <textarea
                 rows={3}
-                placeholder="Madhësia e motorrit / HP, modifikimet ekzistuese (për Fazën 2/3), ose synimet tuaja"
+                placeholder="Madhësia e motorrit / HP, modifikimet ekzistuese (për Stage 2/3), ose synimet tuaja"
                 className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-red-500"
               />
               <button className="w-full rounded bg-red-600 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-red-500">
