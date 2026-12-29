@@ -20,7 +20,7 @@ const stages: Record<"engine" | "gearbox", Stage[]> = {
   engine: [
     { name: "Stage 1", tag: "Makina origjinale", gain: "+25–35%", sub: "Deri në +60 HP", features: ["Kalibrim i personalizuar i ECU-së", "Reagim më i mprehtë ndaj gazit", "Për makina plotësisht origjinale"] },
     { name: "Stage 2", tag: "Më e popullarizuara", gain: "+40–55%", sub: "Deri në +110 HP", features: ["Kalibruar për makina me modifikime (bolt-on) tashmë të instaluara", "Harta të rishikuara të presionit turbo, karburantit dhe ndezjes", "Lista e modifikimeve kontrollohet para se të fillojmë"], hot: true },
-    { name: "Stage 3", tag: "Makina të modifikuara", gain: "+70%+", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
+    { name: "Stage 3", tag: "Makina të modifikuara", gain: "+70%", sub: "Deri në +200 HP", features: ["Hartë plotësisht e personalizuar për makina shumë të modifikuara", "Strategji e veçantë për karburantin, presionin turbo dhe kohën e ndezjes", "Rishikime derisa të jeni të kënaqur"] },
   ],
   gearbox: [
     { name: "Stage 1", tag: "Makina origjinale", gain: "Faster shifts", sub: "Deri në 30% më të shpejta", features: ["Ndryshime marsheesh më të shpejta dhe më të buta", "Pika të optimizuara të ndërrimit të marsheve", "Për makina plotësisht origjinale"] },
@@ -177,7 +177,7 @@ export default function App() {
                     {s.hot && <span className="absolute -top-3 left-8 rounded bg-red-600 px-3 py-1 text-xs font-bold uppercase text-white">Më e popullarizuara</span>}
                     <div className="text-sm uppercase tracking-widest text-neutral-500">{s.tag}</div>
                     <h3 className="mt-1 text-3xl font-black uppercase text-white">{s.name}</h3>
-                    <div className={`mt-6 font-black text-red-500 ${s.gain.length > 12 ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}>{s.gain}</div>
+                    <div className="mt-6 text-3xl font-black text-red-500 sm:text-4xl">{s.gain}</div>
                     <div className="mt-1 text-neutral-400">{s.sub}</div>
                     <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
                       {s.features.map((f) => (
