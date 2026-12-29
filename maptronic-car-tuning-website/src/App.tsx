@@ -177,7 +177,7 @@ export default function App() {
                     {s.hot && <span className="absolute -top-3 left-8 rounded bg-red-600 px-3 py-1 text-xs font-bold uppercase text-white">Më e popullarizuara</span>}
                     <div className="text-sm uppercase tracking-widest text-neutral-500">{s.tag}</div>
                     <h3 className="mt-1 text-3xl font-black uppercase text-white">{s.name}</h3>
-                    <div className="mt-6 text-4xl font-black text-red-500 sm:text-5xl">{s.gain}</div>
+                    <div className={`mt-6 font-black text-red-500 ${s.gain.length > 12 ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"}`}>{s.gain}</div>
                     <div className="mt-1 text-neutral-400">{s.sub}</div>
                     <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
                       {s.features.map((f) => (
