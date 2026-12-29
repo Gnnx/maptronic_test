@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { BRAND_LIST, CAR_BRANDS, CAR_YEARS } from "./data/cars";
 import { getEngines } from "./data/engines";
 import logoUrl from "./assets/logo.png";
@@ -42,7 +42,7 @@ const selectClass =
 export default function App() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
-  const submittedRef = useRef(false);
+  const [sendError, setSendError] = useState(false);
   const [open, setOpen] = useState(false);
 
   const [brand, setBrand] = useState("");
@@ -256,16 +256,52 @@ export default function App() {
             </div>
           ) : (
             <form
-              action="https://formsubmit.co/genci123.lo@gmail.com"
+              action="https://sendm8.com/f/genci123.lo@gmail.com"
               method="POST"
-              target="mpt_iframe"
-              onSubmit={() => { submittedRef.current = true; setSending(true); }}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const data = Object.fromEntries(new FormData(form).entries());
+                // Replying to the notification email should answer the visitor.
+                if (data.Email) data._replyto = data.Email;
+                setSending(true);
+                setSendError(false);
+                // Cap the wait so the button never hangs forever.
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 10000);
+                try {
+                  const res = await fetch(
+                    "https://sendm8.com/f/genci123.lo@gmail.com",
+                    {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                      },
+                      body: JSON.stringify(data),
+                      signal: controller.signal,
+                    }
+                  );
+                  const json = await res.json().catch(() => null);
+                  // sendm8 answers { ok: true } on success (including the
+                  // first submission, which is stored until the owner
+                  // confirms the form once by email) and
+                  // { ok: false, error: {...} } otherwise.
+                  if (!res.ok || !json || json.ok !== true) {
+                    throw new Error("Dërgimi dështoi");
+                  }
+                  setSent(true);
+                } catch (err) {
+                  console.error("Form submission failed:", err);
+                  setSendError(true);
+                } finally {
+                  clearTimeout(timer);
+                  setSending(false);
+                }
+              }}
               className="space-y-4 rounded-lg border border-white/10 bg-neutral-950 p-8"
             >
               <input type="hidden" name="_subject" value="Kërkesë e re për ofertë — Maptronic" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_next" value="https://gnnx.github.io/maptronic_test/#contact" />
-              <input type="hidden" name="_captcha" value="false" />
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   required
@@ -398,17 +434,16 @@ export default function App() {
                 placeholder="Madhësia e motorrit / HP, modifikimet ekzistuese (për Stage 2/3), ose synimet tuaja"
                 className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-red-500"
               />
-              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+              <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+              {sendError && (
+                <p className="rounded border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  Dërgimi nuk u krye. Ju lutem provoni përsëri, ose na shkruani direkt në{" "}
+                  <a href="mailto:genci123.lo@gmail.com" className="font-bold underline">genci123.lo@gmail.com</a>.
+                </p>
+              )}
               <button disabled={sending} className="w-full rounded bg-red-600 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-red-500 disabled:opacity-60">
                 {sending ? "Dërgimi..." : "Kërkoni ofertë"}
               </button>
-              <iframe name="mpt_iframe" title="form-target" className="hidden" onLoad={() => {
-                if (submittedRef.current) {
-                  submittedRef.current = false;
-                  setSending(false);
-                  setSent(true);
-                }
-              }} />
             </form>
           )}
         </div>
