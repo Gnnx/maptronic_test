@@ -164,7 +164,7 @@ export default function App() {
       {/* Stages */}
       <section id="stages" className="bg-neutral-900 py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Stages e <span className="text-red-500">tuning-ut</span></h2>
+          <h2 className="text-4xl font-black uppercase text-white sm:text-5xl">Stage <span className="text-red-500">types</span></h2>
           <p className="mt-3 text-neutral-400">Tuning vetëm softuerik. Stage 2 dhe 3 janë për makina që tashmë kanë modifikimet mbështetëse të instaluara. Ne ndryshojmë vetëm softuerin. Shifrat e sakta varen nga makina juaj.</p>
           {(["engine", "gearbox"] as const).map((type) => (
             <div key={type} className={type === "engine" ? "mt-10" : "mt-16"}>
