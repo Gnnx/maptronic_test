@@ -41,6 +41,7 @@ const selectClass =
 
 export default function App() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [open, setOpen] = useState(false);
 
   const [brand, setBrand] = useState("");
@@ -254,9 +255,33 @@ export default function App() {
             </div>
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setSent(true);
+                const form = e.currentTarget;
+                const data = Object.fromEntries(new FormData(form).entries());
+                setSending(true);
+                try {
+                  const res = await fetch("https://formsubmit.co/ajax/info@maptronic.com", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", Accept: "application/json" },
+                    body: JSON.stringify({
+                      ...data,
+                      _subject: "Kërkesë e re për ofertë — Maptronic",
+                      _template: "table",
+                    }),
+                  });
+                  if (!res.ok) throw new Error("Dërgimi dështoi");
+                  setSent(true);
+                } catch {
+                  // If the submit service is unreachable, fall back to the
+                  // visitor's own mail app with the request pre-filled.
+                  const lines = Object.entries(data)
+                    .filter(([, v]) => v)
+                    .map(([k, v]) => `${k}: ${v}`)
+                    .join("\n");
+                  window.location.href = `mailto:info@maptronic.com?subject=${encodeURIComponent("Kërkesë për ofertë — Maptronic")}&body=${encodeURIComponent(lines)}`;
+                  setSending(false);
+                }
               }}
               className="space-y-4 rounded-lg border border-white/10 bg-neutral-950 p-8"
             >
@@ -264,12 +289,14 @@ export default function App() {
                 <input
                   required
                   type="text"
+                  name="Emri"
                   placeholder="Emri"
                   className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-red-500"
                 />
                 <input
                   required
                   type="email"
+                  name="Email"
                   placeholder="Email"
                   className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-red-500"
                 />
@@ -278,6 +305,7 @@ export default function App() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <select
                   required
+                  name="Marka"
                   aria-label="Marka e makinës"
                   value={brand}
                   onChange={(e) => handleBrandChange(e.target.value)}
@@ -291,6 +319,7 @@ export default function App() {
 
                 <select
                   required={!isCustomBrand}
+                  name="Modeli"
                   aria-label="Modeli i makinës"
                   value={model}
                   disabled={!brand || isCustomBrand}
@@ -313,6 +342,7 @@ export default function App() {
                 <input
                   required
                   type="text"
+                  name="Makina tjetër"
                   value={customCar}
                   onChange={(e) => setCustomCar(e.target.value)}
                   placeholder={isCustomBrand ? "Shkruani markën dhe modelin e makinës" : `Shkruani modelin e ${brand}`}
@@ -323,6 +353,7 @@ export default function App() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <select
                   required
+                  name="Viti"
                   aria-label="Viti i makinës"
                   value={year}
                   onChange={(e) => handleYearChange(e.target.value)}
@@ -336,6 +367,7 @@ export default function App() {
 
                 <select
                   required
+                  name="Motori"
                   aria-label="Motori"
                   value={engine}
                   disabled={!engineReady}
@@ -350,6 +382,7 @@ export default function App() {
               </div>
 
               <select
+                name="Stage"
                 aria-label="Tuning stage"
                 value={stageOption}
                 onChange={(e) => setStageOption(e.target.value)}
@@ -380,11 +413,13 @@ export default function App() {
 
               <textarea
                 rows={3}
+                name="Mesazhi"
                 placeholder="Madhësia e motorrit / HP, modifikimet ekzistuese (për Stage 2/3), ose synimet tuaja"
                 className="w-full rounded border border-white/10 bg-neutral-900 px-4 py-3 text-white outline-none placeholder:text-neutral-500 focus:border-red-500"
               />
-              <button className="w-full rounded bg-red-600 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-red-500">
-                Kërkoni ofertë
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+              <button disabled={sending} className="w-full rounded bg-red-600 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-red-500 disabled:opacity-60">
+                {sending ? "Dërgimi..." : "Kërkoni ofertë"}
               </button>
             </form>
           )}
