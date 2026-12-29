@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { BRAND_LIST, CAR_BRANDS, CAR_YEARS } from "./data/cars";
 import { getEngines } from "./data/engines";
 import logoUrl from "./assets/logo.png";
@@ -42,6 +42,7 @@ const selectClass =
 export default function App() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const submittedRef = useRef(false);
   const [open, setOpen] = useState(false);
 
   const [brand, setBrand] = useState("");
@@ -255,36 +256,16 @@ export default function App() {
             </div>
           ) : (
             <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const form = e.currentTarget;
-                const data = Object.fromEntries(new FormData(form).entries());
-                setSending(true);
-                try {
-                  const res = await fetch("https://formsubmit.co/ajax/genci123.lo@gmail.com", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json", Accept: "application/json" },
-                    body: JSON.stringify({
-                      ...data,
-                      _subject: "Kërkesë e re për ofertë — Maptronic",
-                      _template: "table",
-                    }),
-                  });
-                  if (!res.ok) throw new Error("Dërgimi dështoi");
-                  setSent(true);
-                } catch {
-                  // If the submit service is unreachable, fall back to the
-                  // visitor's own mail app with the request pre-filled.
-                  const lines = Object.entries(data)
-                    .filter(([, v]) => v)
-                    .map(([k, v]) => `${k}: ${v}`)
-                    .join("\n");
-                  window.location.href = `mailto:genci123.lo@gmail.com?subject=${encodeURIComponent("Kërkesë për ofertë — Maptronic")}&body=${encodeURIComponent(lines)}`;
-                  setSending(false);
-                }
-              }}
+              action="https://formsubmit.co/genci123.lo@gmail.com"
+              method="POST"
+              target="mpt_iframe"
+              onSubmit={() => { submittedRef.current = true; setSending(true); }}
               className="space-y-4 rounded-lg border border-white/10 bg-neutral-950 p-8"
             >
+              <input type="hidden" name="_subject" value="Kërkesë e re për ofertë — Maptronic" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_next" value="https://gnnx.github.io/maptronic_test/#contact" />
+              <input type="hidden" name="_captcha" value="false" />
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   required
@@ -421,6 +402,13 @@ export default function App() {
               <button disabled={sending} className="w-full rounded bg-red-600 py-4 font-bold uppercase tracking-wider text-white transition hover:bg-red-500 disabled:opacity-60">
                 {sending ? "Dërgimi..." : "Kërkoni ofertë"}
               </button>
+              <iframe name="mpt_iframe" title="form-target" className="hidden" onLoad={() => {
+                if (submittedRef.current) {
+                  submittedRef.current = false;
+                  setSending(false);
+                  setSent(true);
+                }
+              }} />
             </form>
           )}
         </div>
