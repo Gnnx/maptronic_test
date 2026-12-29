@@ -247,7 +247,16 @@ export default function App() {
                 <p className="mt-2 text-neutral-400">Do t'ju kontaktojmë së shpejti me ofertën për softuerin tuaj.</p>
                 <button
                   type="button"
-                  onClick={() => setSent(false)}
+                  onClick={() => {
+                    setBrand("");
+                    setModel("");
+                    setCustomCar("");
+                    setYear("");
+                    setEngine("");
+                    setStageOption("Motorri – Stage 1");
+                    setSendError(false);
+                    setSent(false);
+                  }}
                   className="mt-6 rounded border border-white/20 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-red-500 hover:text-red-500"
                 >
                   Kërkoni ofertë për një makinë tjetër
