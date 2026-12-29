@@ -261,7 +261,7 @@ export default function App() {
                 const data = Object.fromEntries(new FormData(form).entries());
                 setSending(true);
                 try {
-                  const res = await fetch("https://formsubmit.co/ajax/info@maptronic.com", {
+                  const res = await fetch("https://formsubmit.co/ajax/genci123.lo@gmail.com", {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Accept: "application/json" },
                     body: JSON.stringify({
@@ -279,7 +279,7 @@ export default function App() {
                     .filter(([, v]) => v)
                     .map(([k, v]) => `${k}: ${v}`)
                     .join("\n");
-                  window.location.href = `mailto:info@maptronic.com?subject=${encodeURIComponent("Kërkesë për ofertë — Maptronic")}&body=${encodeURIComponent(lines)}`;
+                  window.location.href = `mailto:genci123.lo@gmail.com?subject=${encodeURIComponent("Kërkesë për ofertë — Maptronic")}&body=${encodeURIComponent(lines)}`;
                   setSending(false);
                 }
               }}
