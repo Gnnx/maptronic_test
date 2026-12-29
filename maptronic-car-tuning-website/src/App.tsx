@@ -126,7 +126,7 @@ export default function App() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-neutral-950 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-40 pb-12">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-red-500">Specialistë të Tuning-ut të Performancës</p>
-          <h1 className="max-w-3xl text-5xl font-black uppercase leading-[0.95] text-white sm:text-7xl">
+          <h1 className="max-w-3xl text-5xl font-black uppercase leading-[1.08] text-white sm:text-7xl">
             Çlironi fuqinë <span className="text-red-500">për të cilën u ndërtua makina juaj.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-neutral-300">
